@@ -28,6 +28,7 @@ description: ビジコンのプレゼン資料を読み、直接競合・間接�
 5. `templates/kyogo_gdoc.html` の中身を入れ替えて `output/<チーム名>_競合調査書_gdoc.html` に保存する
 6. Googleドライブの出力先フォルダ（`config.local.md`。なければ `README.md`「出力先」のとおり本人に聞いて作る）に **create_file（contentMimeType: text/html、HTMLを textContent にそのまま渡す）**。Googleドキュメントに変換される。タイトルは `競合調査書_<チーム名>`
    - Driveにつなげない環境（Codexなど）では、HTMLを保存したところで止め、「Driveに手でアップロードする」と伝える
+   - 速くするコツ：HTMLを英数字だけの名前で作業用フォルダにコピーし（例：`A_kyogo.html`）、`base64Content` に `sha256:<ハッシュ>:<絶対パス>` のファイル指定を渡すと、中身を貼らずに送れる（日本語を含むパスだとファイル指定が失敗する）
 7. 結果を1行で返す：`<チーム名>｜隠し度 n（〇〇）｜妥当性 〇〇｜一言理由｜ドキュメントURL`（bizcon-all が一覧に使う）
 
 ## 判定の基準（全チーム共通）
